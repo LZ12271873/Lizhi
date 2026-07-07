@@ -1,26 +1,39 @@
 :root {
-  /* 主色调 — 科技蓝紫 */
-  --color-primary: #4facfe;
-  --color-secondary: #00f2fe;
-  --color-accent: #a18cd1;
-  --color-warning: #f6d365;
-  --color-danger: #f5576c;
-  --color-success: #43e97b;
+  /* ===== 如意国风科技蓝 · 配色体系 ===== */
+
+  /* 高亮层 — 数据表达 */
+  --color-primary: #58b4ff;       /* 青蓝 — 主数据色 */
+  --color-secondary: #1dd8e8;     /* 湖蓝 — 实时数据、动态节点 */
+  --color-ice: #9de4ff;           /* 冰蓝 — 次要指标、辅助线 */
+
+  /* 点缀层 — 品牌识别 */
+  --color-gold: #e0b860;          /* 鎏金 — 关键指标高亮 */
+  --color-jade: #6ef0dc;          /* 玉青 — 状态正常、趋势向好 */
+  --color-vermillion: #ef8a8a;    /* 朱砂 — 告警（克制使用） */
+
+  /* 兼容旧变量名 */
+  --color-accent: var(--color-gold);
+  --color-warning: var(--color-gold);
+  --color-danger: var(--color-vermillion);
+  --color-success: var(--color-jade);
 
   /* 背景色 */
-  --bg-primary: #0a0e27;
-  --bg-secondary: #0d1128;
-  --bg-card: rgba(16, 24, 61, 0.8);
-  --bg-card-hover: rgba(24, 34, 80, 0.9);
+  --bg-primary: #0a1628;                       /* 深监 — 主背景 */
+  --bg-secondary: #0c1e40;                     /* 墨蓝 — 层间区分 */
+  --bg-card: rgba(18, 42, 82, 0.9);            /* 夜空蓝 — 卡片基底（更实） */
+  --bg-card-hover: rgba(24, 50, 96, 0.94);
+  --bg-overlay: rgba(10, 22, 40, 0.94);
 
   /* 边框 */
-  --border-color: rgba(79, 172, 254, 0.3);
-  --border-glow: rgba(79, 172, 254, 0.6);
+  --border-color: rgba(88, 180, 255, 0.35);
+  --border-glow: rgba(88, 180, 255, 0.6);
+  --border-gold: rgba(224, 184, 96, 0.35);
 
   /* 文字 */
-  --text-primary: #e8eaed;
-  --text-secondary: #a0a7b8;
-  --text-muted: #5c6378;
+  --text-primary: #f2f5fb;
+  --text-secondary: #bcc8d8;
+  --text-muted: #7d90a8;
+  --text-gold: #e0b860;
 
   /* 字号 */
   --font-xs: 12px;
@@ -38,13 +51,14 @@
   --gap-xl: 32px;
 
   /* 圆角 */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
 
   /* 阴影 */
-  --shadow-card: 0 0 20px rgba(79, 172, 254, 0.1);
-  --shadow-glow: 0 0 30px rgba(79, 172, 254, 0.2);
+  --shadow-card: 0 0 20px rgba(59, 158, 255, 0.08);
+  --shadow-glow: 0 0 30px rgba(59, 158, 255, 0.15);
+  --shadow-gold: 0 0 16px rgba(212, 168, 83, 0.12);
 
   /* 过渡 */
   --transition-fast: 0.2s ease;

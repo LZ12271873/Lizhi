@@ -9,7 +9,7 @@ const LEVEL_LABELS: Record<LogLevel, string> = {
 
 const LEVEL_COLORS: Record<LogLevel, string> = {
   [LogLevel.DEBUG]: '#888',
-  [LogLevel.INFO]: '#4facfe',
+  [LogLevel.INFO]: '#58b4ff',
   [LogLevel.WARN]: '#f6d365',
   [LogLevel.ERROR]: '#f5576c',
 }

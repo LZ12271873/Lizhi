@@ -1,5 +1,10 @@
 <template>
   <div class="bottom-panel">
+    <!-- HUD 状态指示 -->
+    <div class="bottom-panel__status">
+      <span class="bottom-panel__dot"></span>
+      <span class="bottom-panel__label">实时流水</span>
+    </div>
     <div class="bottom-panel__marquee">
       <div class="bottom-panel__track" :style="{ animationDuration: `${duration}s` }">
         <span
@@ -72,6 +77,38 @@ onBeforeUnmount(() => {
   padding: 0 var(--gap-lg);
   border-top: 1px solid var(--border-color);
   margin: 0 var(--gap-md);
+  background: linear-gradient(180deg, rgba(59,158,255,0.04), transparent);
+}
+
+/* HUD 状态指示 */
+.bottom-panel__status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding-right: var(--gap-md);
+  border-right: 1px solid var(--border-color);
+  margin-right: var(--gap-md);
+}
+
+.bottom-panel__dot {
+  width: 6px;
+  height: 6px;
+  background: var(--color-jade);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--color-jade);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.bottom-panel__label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  letter-spacing: 2px;
 }
 
 .bottom-panel__marquee {

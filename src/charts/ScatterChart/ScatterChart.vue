@@ -21,11 +21,29 @@ const props = withDefaults(
   },
 )
 
+// 根据显示数据计算 X 轴范围，避免挤在右侧
+const displayData = computed(() => props.data.slice(0, 15))
+
+const xRange = computed(() => {
+  const values = displayData.value.map((d) => d.value)
+  const min = Math.min(...values)
+  const max = Math.max(...values)
+  const padding = (max - min) * 0.2
+  // 向下取整到千位
+  const niceMin = Math.floor((min - padding) / 5000) * 5000
+  const niceMax = Math.ceil((max + padding) / 5000) * 5000
+  return { min: niceMin, max: niceMax }
+})
+
 const chartOption = computed<EChartsOption>(() => ({
+    animationDuration: 800,
+    animationEasing: 'cubicOut',
+    animationDelay: (idx: number) => idx * 50,
+
   tooltip: {
-    backgroundColor: 'rgba(16,24,61,0.95)',
-    borderColor: '#4facfe',
-    textStyle: { color: '#e8eaed', fontSize: 12 },
+    backgroundColor: 'rgba(18,42,82,0.95)',
+    borderColor: '#58b4ff',
+    textStyle: { color: '#f2f5fb', fontSize: 12  , fontFamily: 'Alibaba PuHuiTi 2.0' },
     formatter: (p: { name: string; value: [number, number, number] }) => {
       const [x, y, size] = p.value
       return `<b>${p.name}</b><br/>销售额：${formatNumber(x)}<br/>增长率：${y.toFixed(1)}%<br/>排名：第${size}名`
@@ -34,25 +52,27 @@ const chartOption = computed<EChartsOption>(() => ({
   grid: { left: '8%', right: '5%', top: '5%', bottom: '8%', containLabel: true },
   xAxis: {
     name: '销售额',
-    nameTextStyle: { color: '#a0a7b8', fontSize: 11 },
-    axisLine: { lineStyle: { color: '#5c6378' } },
-    splitLine: { lineStyle: { color: 'rgba(92,99,120,0.2)' } },
+    nameTextStyle: { color: '#8fa0b8', fontSize: 12 , fontFamily: 'Alibaba PuHuiTi 2.0' },
+    min: xRange.value.min,
+    max: xRange.value.max,
+    axisLine: { lineStyle: { color: '#556680' } },
+    splitLine: { lineStyle: { color: 'rgba(85,102,128,0.2)' } },
     axisLabel: {
-      color: '#a0a7b8',
-      fontSize: 11,
+      color: '#8fa0b8',
+      fontSize: 12,
       formatter: (v: number) => formatNumber(v),
     },
   },
   yAxis: {
     name: '增长率 (%)',
-    nameTextStyle: { color: '#a0a7b8', fontSize: 11 },
-    splitLine: { lineStyle: { color: 'rgba(92,99,120,0.2)' } },
-    axisLabel: { color: '#a0a7b8', fontSize: 11 },
+    nameTextStyle: { color: '#8fa0b8', fontSize: 12 , fontFamily: 'Alibaba PuHuiTi 2.0' },
+    splitLine: { lineStyle: { color: 'rgba(85,102,128,0.2)' } },
+    axisLabel: { fontFamily: 'Alibaba PuHuiTi 2.0', color: '#8fa0b8', fontSize: 12 },
   },
   series: [
     {
       type: 'scatter',
-      data: props.data.slice(0, 15).map((d) => ({
+      data: displayData.value.map((d) => ({
         name: d.name,
         value: [d.value, (Math.random() * 20) - 5, d.rank],
       })),
@@ -62,19 +82,19 @@ const chartOption = computed<EChartsOption>(() => ({
           type: 'radial',
           x: 0.5, y: 0.5, r: 0.5,
           colorStops: [
-            { offset: 0, color: 'rgba(79,172,254,0.8)' },
-            { offset: 1, color: 'rgba(161,140,209,0.3)' },
+            { offset: 0, color: 'rgba(88,180,255,0.8)' },
+            { offset: 1, color: 'rgba(29,216,232,0.25)' },
           ],
         },
         shadowBlur: 8,
-        shadowColor: 'rgba(79,172,254,0.5)',
+        shadowColor: 'rgba(88,180,255,0.4)',
       },
       label: {
         show: true,
         position: 'top',
         formatter: (p: { name: string }) => p.name,
-        color: '#a0a7b8',
-        fontSize: 10,
+        color: '#8fa0b8',
+        fontSize: 11,
       },
     },
   ],

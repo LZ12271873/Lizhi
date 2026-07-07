@@ -24,11 +24,15 @@ const props = withDefaults(
 const total = computed(() => props.data.reduce((sum, d) => sum + d.amount, 0))
 
 const chartOption = computed<EChartsOption>(() => ({
+    animationDuration: 800,
+    animationEasing: 'cubicOut',
+    animationDelay: (idx: number) => idx * 50,
+
   tooltip: {
     trigger: 'item',
-    backgroundColor: 'rgba(16,24,61,0.95)',
-    borderColor: '#4facfe',
-    textStyle: { color: '#e8eaed', fontSize: 12 },
+    backgroundColor: 'rgba(18,42,82,0.95)',
+    borderColor: '#58b4ff',
+    textStyle: { color: '#f2f5fb', fontSize: 12  , fontFamily: 'Alibaba PuHuiTi 2.0' },
     formatter: (p: { marker: string; name: string; value: number; percent: number }) =>
       `${p.marker} ${p.name}：${formatNumber(p.value)} (${p.percent}%)`,
   },
@@ -36,7 +40,7 @@ const chartOption = computed<EChartsOption>(() => ({
     orient: 'vertical',
     right: '5%',
     top: 'center',
-    textStyle: { color: '#a0a7b8', fontSize: 11 },
+    textStyle: { color: '#8fa0b8', fontSize: 12  , fontFamily: 'Alibaba PuHuiTi 2.0' },
   },
   series: [
     {
@@ -70,12 +74,12 @@ const chartOption = computed<EChartsOption>(() => ({
       style: {
         text: `总销售额\n${formatNumber(total.value)}`,
         textAlign: 'center',
-        fill: '#e8eaed',
+        fill: '#f2f5fb',
         fontSize: 13,
         lineHeight: 20,
       },
     },
   ],
-  color: ['#4facfe', '#43e97b', '#f6d365', '#f5576c', '#a18cd1', '#00f2fe'],
+  color: ['#58b4ff', '#00c6d7', '#5eead4', '#7dd3fc', '#d4a853', '#e57373'],
 }))
 </script>

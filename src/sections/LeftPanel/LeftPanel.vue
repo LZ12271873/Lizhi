@@ -9,6 +9,7 @@
           :trend="dataStore.snapshot?.salesTrend"
           icon="💰"
           :loading="dataStore.loading"
+          accent-color="#e0b860"
         />
         <StatCard
           label="总订单数"
@@ -17,6 +18,7 @@
           :trend="dataStore.snapshot?.ordersTrend"
           icon="📦"
           :loading="dataStore.loading"
+          accent-color="#58b4ff"
         />
       </div>
     </BorderBox>
@@ -53,7 +55,9 @@ const dataStore = useDataStore()
 
 .stat-row {
   display: flex;
+  flex-direction: column;
   gap: 6px;
+  height: 100%;
 }
 
 .stat-row > * {

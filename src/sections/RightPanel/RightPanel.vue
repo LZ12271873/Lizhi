@@ -9,14 +9,16 @@
           :trend="dataStore.snapshot?.usersTrend"
           icon="👤"
           :loading="dataStore.loading"
+          accent-color="#6ef0dc"
         />
         <StatCard
           label="转化率"
-          :value="(dataStore.snapshot?.conversionRate ?? 0).toFixed(1)"
+          :value="dataStore.snapshot?.conversionRate ?? 0"
           unit="%"
           :trend="dataStore.snapshot?.conversionTrend"
           icon="📈"
           :loading="dataStore.loading"
+          accent-color="#1dd8e8"
         />
       </div>
     </BorderBox>
@@ -74,7 +76,9 @@ const radarValues = computed(() => {
 
 .stat-row {
   display: flex;
+  flex-direction: column;
   gap: 6px;
+  height: 100%;
 }
 
 .stat-row > * {

@@ -40,40 +40,65 @@ withDefaults(
 }
 
 .title-bar__title {
-  font-size: var(--font-xl);
+  font-size: 34px;
   font-weight: 700;
   color: var(--text-primary);
-  letter-spacing: 6px;
-  text-shadow: 0 0 30px rgba(79, 172, 254, 0.5);
+  letter-spacing: 8px;
+  text-shadow: 0 0 24px rgba(59, 158, 255, 0.4);
   white-space: nowrap;
 }
 
 .title-bar__subtitle {
-  font-size: var(--font-xs);
+  font-size: 13px;
   color: var(--text-secondary);
-  letter-spacing: 4px;
+  letter-spacing: 6px;
   margin-top: 0;
 }
 
+/* 卷轴风格装饰线 */
 .title-bar__line {
   flex: 1;
-  height: 1px;
+  height: 2px;
+  max-width: 280px;
+  position: relative;
   background: linear-gradient(
     90deg,
     transparent,
+    rgba(212, 168, 83, 0.5),
     var(--color-primary),
     var(--color-secondary),
     var(--color-primary),
+    rgba(212, 168, 83, 0.5),
     transparent
   );
-  max-width: 300px;
+}
+
+/* 卷轴末端圆点 */
+.title-bar__line::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 5px;
+  height: 5px;
+  background: var(--color-gold);
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(212, 168, 83, 0.6);
+}
+
+.title-bar__line:first-child::before {
+  right: 0;
+}
+
+.title-bar__line:last-child::before {
+  left: 0;
 }
 
 .title-bar__time {
   position: absolute;
   right: var(--gap-xl);
   bottom: var(--gap-xs);
-  font-size: var(--font-sm);
+  font-size: 15px;
   color: var(--text-secondary);
   font-family: 'DIN', monospace;
   letter-spacing: 2px;

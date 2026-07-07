@@ -87,20 +87,100 @@ onMounted(async () => {
   position: relative;
 }
 
-/* 背景网格装饰 */
+/* 背景层 — 淡山峦 + 云纹网格 */
 .dashboard::before {
   content: '';
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(79, 172, 254, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(79, 172, 254, 0.03) 1px, transparent 1px);
-  background-size: 60px 60px;
   pointer-events: none;
   z-index: 0;
+  background:
+    /* 左远山 */
+    linear-gradient(175deg, transparent 60%, rgba(88, 180, 255, 0.025) 60.5%, rgba(88, 180, 255, 0.008) 68%, transparent 68.5%) no-repeat left bottom / 45% 70%,
+    /* 右近山 */
+    linear-gradient(185deg, transparent 55%, rgba(88, 180, 255, 0.03) 55.5%, rgba(29, 216, 232, 0.012) 62%, transparent 62.5%) no-repeat right bottom / 55% 80%,
+    /* 云纹网格 */
+    linear-gradient(rgba(88, 180, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(88, 180, 255, 0.015) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    80px 80px,
+    80px 80px;
 }
 
-/* 确保所有内容在网格装饰之上 */
+/* 底部水波纹 */
+.dashboard::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  pointer-events: none;
+  z-index: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 18px,
+    rgba(29, 216, 232, 0.012) 18px,
+    rgba(29, 216, 232, 0.012) 19px
+  );
+  mask-image: linear-gradient(to top, rgba(0,0,0,0.15), transparent);
+}
+
+/* 背景呼吸动画 */
+.dashboard::before {
+  animation:
+    mountain-breathe 20s ease-in-out infinite,
+    cloud-drift 30s linear infinite;
+}
+
+@keyframes mountain-breathe {
+  0%, 100% {
+    background-position:
+      0 0,
+      0 0,
+      0 0,
+      0 0;
+  }
+  50% {
+    background-position:
+      0 -4px,
+      0 -6px,
+      0 0,
+      0 0;
+  }
+}
+
+@keyframes cloud-drift {
+  0% {
+    background-position:
+      0 0,
+      0 0,
+      0 0,
+      0 0;
+  }
+  100% {
+    background-position:
+      0 0,
+      0 0,
+      0 0,
+      80px 0;
+  }
+}
+
+/* 底部水波浮动 */
+.dashboard::after {
+  animation: water-ripple 12s ease-in-out infinite;
+}
+
+@keyframes water-ripple {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(-6px); opacity: 0.6; }
+}
+
+/* 确保所有内容在背景装饰之上 */
 .dashboard > * {
   position: relative;
   z-index: 1;

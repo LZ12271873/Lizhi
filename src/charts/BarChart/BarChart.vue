@@ -22,11 +22,15 @@ const props = withDefaults(
 )
 
 const chartOption = computed<EChartsOption>(() => ({
+    animationDuration: 800,
+    animationEasing: 'cubicOut',
+    animationDelay: (idx: number) => idx * 50,
+
   tooltip: {
     trigger: 'axis',
-    backgroundColor: 'rgba(16,24,61,0.95)',
-    borderColor: '#4facfe',
-    textStyle: { color: '#e8eaed', fontSize: 12 },
+    backgroundColor: 'rgba(18,42,82,0.95)',
+    borderColor: '#58b4ff',
+    textStyle: { color: '#f2f5fb', fontSize: 12  , fontFamily: 'Alibaba PuHuiTi 2.0' },
     formatter: (params: unknown) => {
       const p = (params as { name: string; value: number }[])[0]
       return `${p.name}<br/>销售额：${formatNumber(p.value)}`
@@ -36,20 +40,20 @@ const chartOption = computed<EChartsOption>(() => ({
   xAxis: {
     type: 'category',
     data: props.data.map((d) => d.date.slice(5)),
-    axisLine: { lineStyle: { color: '#5c6378' } },
+    axisLine: { lineStyle: { color: '#556680' } },
     axisTick: { show: false },
-    axisLabel: { color: '#a0a7b8', fontSize: 11 },
+    axisLabel: { fontFamily: 'Alibaba PuHuiTi 2.0', color: '#8fa0b8', fontSize: 12 },
   },
   yAxis: {
     type: 'value',
     name: '销售额',
-    nameTextStyle: { color: '#a0a7b8', fontSize: 11 },
+    nameTextStyle: { color: '#8fa0b8', fontSize: 12 , fontFamily: 'Alibaba PuHuiTi 2.0' },
     axisLine: { show: false },
     axisTick: { show: false },
-    splitLine: { lineStyle: { color: 'rgba(92,99,120,0.2)' } },
+    splitLine: { lineStyle: { color: 'rgba(85,102,128,0.2)' } },
     axisLabel: {
-      color: '#a0a7b8',
-      fontSize: 11,
+      color: '#8fa0b8',
+      fontSize: 12,
       formatter: (v: number) => formatNumber(v),
     },
   },
@@ -64,8 +68,8 @@ const chartOption = computed<EChartsOption>(() => ({
           type: 'linear',
           x: 0, y: 0, x2: 0, y2: 1,
           colorStops: [
-            { offset: 0, color: '#4facfe' },
-            { offset: 1, color: '#a18cd1' },
+            { offset: 0, color: '#58b4ff' },
+            { offset: 1, color: '#00c6d7' },
           ],
         },
       },
@@ -75,8 +79,8 @@ const chartOption = computed<EChartsOption>(() => ({
             type: 'linear',
             x: 0, y: 0, x2: 0, y2: 1,
             colorStops: [
-              { offset: 0, color: '#00f2fe' },
-              { offset: 1, color: '#4facfe' },
+              { offset: 0, color: '#7dd3fc' },
+              { offset: 1, color: '#58b4ff' },
             ],
           },
         },
@@ -84,8 +88,8 @@ const chartOption = computed<EChartsOption>(() => ({
       label: {
         show: true,
         position: 'top',
-        color: '#a0a7b8',
-        fontSize: 10,
+        color: '#8fa0b8',
+        fontSize: 11,
         formatter: (p: { value: number }) => formatNumber(p.value),
       },
     },

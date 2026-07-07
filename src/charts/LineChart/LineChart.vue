@@ -24,30 +24,34 @@ const props = withDefaults(
 const categories = computed(() => [...new Set(props.data.map((d) => d.category))])
 
 const chartOption = computed<EChartsOption>(() => ({
+    animationDuration: 800,
+    animationEasing: 'cubicOut',
+    animationDelay: (idx: number) => idx * 50,
+
   tooltip: {
     trigger: 'axis',
-    backgroundColor: 'rgba(16,24,61,0.95)',
-    borderColor: '#4facfe',
-    textStyle: { color: '#e8eaed', fontSize: 12 },
+    backgroundColor: 'rgba(18,42,82,0.95)',
+    borderColor: '#58b4ff',
+    textStyle: { color: '#f2f5fb', fontSize: 12  , fontFamily: 'Alibaba PuHuiTi 2.0' },
   },
   legend: {
     data: categories.value,
     bottom: 0,
-    textStyle: { color: '#a0a7b8', fontSize: 11 },
+    textStyle: { color: '#8fa0b8', fontSize: 12  , fontFamily: 'Alibaba PuHuiTi 2.0' },
   },
   grid: { left: '3%', right: '8%', top: '8%', bottom: '12%', containLabel: true },
   xAxis: {
     type: 'category',
     data: [...new Set(props.data.map((d) => d.date.slice(5)))],
-    axisLine: { lineStyle: { color: '#5c6378' } },
-    axisLabel: { color: '#a0a7b8', fontSize: 11 },
+    axisLine: { lineStyle: { color: '#556680' } },
+    axisLabel: { fontFamily: 'Alibaba PuHuiTi 2.0', color: '#8fa0b8', fontSize: 12 },
   },
   yAxis: {
     type: 'value',
-    splitLine: { lineStyle: { color: 'rgba(92,99,120,0.2)' } },
+    splitLine: { lineStyle: { color: 'rgba(85,102,128,0.2)' } },
     axisLabel: {
-      color: '#a0a7b8',
-      fontSize: 11,
+      color: '#8fa0b8',
+      fontSize: 12,
       formatter: (v: number) => formatNumber(v),
     },
   },
@@ -61,6 +65,6 @@ const chartOption = computed<EChartsOption>(() => ({
     symbol: 'circle',
     symbolSize: 6,
   })),
-  color: ['#4facfe', '#43e97b', '#f6d365', '#f5576c'],
+  color: ['#58b4ff', '#5eead4', '#d4a853', '#00c6d7'],
 }))
 </script>

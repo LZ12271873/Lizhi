@@ -23,23 +23,27 @@ const props = withDefaults(
 )
 
 const chartOption = computed<EChartsOption>(() => ({
+    animationDuration: 800,
+    animationEasing: 'cubicOut',
+    animationDelay: (idx: number) => idx * 50,
+
   tooltip: {
-    backgroundColor: 'rgba(16,24,61,0.95)',
-    borderColor: '#4facfe',
-    textStyle: { color: '#e8eaed', fontSize: 12 },
+    backgroundColor: 'rgba(18,42,82,0.95)',
+    borderColor: '#58b4ff',
+    textStyle: { color: '#f2f5fb', fontSize: 12  , fontFamily: 'Alibaba PuHuiTi 2.0' },
   },
   radar: {
     indicator: props.indicators,
     center: ['50%', '50%'],
     radius: '65%',
-    axisName: { color: '#a0a7b8', fontSize: 11 },
+    axisName: { color: '#8fa0b8', fontSize: 12 },
     splitArea: {
       areaStyle: {
-        color: ['rgba(79,172,254,0.05)', 'rgba(79,172,254,0.1)'],
+        color: ['rgba(59,158,255,0.06)', 'rgba(59,158,255,0.12)'],
       },
     },
-    splitLine: { lineStyle: { color: 'rgba(92,99,120,0.3)' } },
-    axisLine: { lineStyle: { color: 'rgba(92,99,120,0.3)' } },
+    splitLine: { lineStyle: { color: 'rgba(85,102,128,0.3)' } },
+    axisLine: { lineStyle: { color: 'rgba(85,102,128,0.3)' } },
   },
   series: [
     {
@@ -47,8 +51,8 @@ const chartOption = computed<EChartsOption>(() => ({
       name: props.name,
       data: [{ value: props.values, name: props.name }],
       areaStyle: { opacity: 0.15 },
-      lineStyle: { color: '#4facfe', width: 2 },
-      itemStyle: { color: '#4facfe' },
+      lineStyle: { color: '#58b4ff', width: 2 },
+      itemStyle: { color: '#58b4ff' },
       symbol: 'circle',
       symbolSize: 4,
     },
