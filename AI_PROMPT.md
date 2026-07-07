@@ -434,7 +434,7 @@ export function generateRealtimeData() {
 //   - updateTime() — 每秒更新当前时间
 //   - toggleFullscreen()
 ```
-
+![alt text](image.png)
 ---
 
 ## 第六阶段：通用组件
