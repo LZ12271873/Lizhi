@@ -34,27 +34,41 @@ const chartOption = computed<EChartsOption>(() => ({
   },
   radar: {
     indicator: props.indicators,
-    center: ['50%', '50%'],
-    radius: '65%',
-    axisName: { color: '#8fa0b8', fontSize: 13 },
+    center: ['50%', '52%'],
+    radius: '62%',
+    axisName: {
+      color: '#bcc8d8',
+      fontSize: 13,
+      borderRadius: 3,
+      padding: [3, 6],
+    },
     splitArea: {
       areaStyle: {
-        color: ['rgba(59,158,255,0.06)', 'rgba(59,158,255,0.12)'],
+        color: ['rgba(88,180,255,0.08)', 'rgba(88,180,255,0.18)'],
       },
     },
-    splitLine: { lineStyle: { color: 'rgba(85,102,128,0.3)' } },
-    axisLine: { lineStyle: { color: 'rgba(85,102,128,0.3)' } },
+    splitLine: { lineStyle: { color: 'rgba(88,180,255,0.35)', width: 1 } },
+    axisLine: { lineStyle: { color: 'rgba(88,180,255,0.4)', width: 1.5 } },
   },
   series: [
     {
       type: 'radar',
       name: props.name,
       data: [{ value: props.values, name: props.name }],
-      areaStyle: { opacity: 0.15 },
-      lineStyle: { color: '#58b4ff', width: 2 },
-      itemStyle: { color: '#58b4ff' },
+      areaStyle: { color: 'rgba(88,180,255,0.25)' },
+      lineStyle: { color: '#58b4ff', width: 2.5 },
+      itemStyle: {
+        color: '#e0b860',
+        borderColor: '#e0b860',
+        borderWidth: 1,
+      },
       symbol: 'circle',
-      symbolSize: 4,
+      symbolSize: 7,
+      emphasis: {
+        lineStyle: { width: 3 },
+        areaStyle: { color: 'rgba(88,180,255,0.35)' },
+        itemStyle: { color: '#e0b860', shadowBlur: 10, shadowColor: 'rgba(224,184,96,0.6)' },
+      },
     },
   ],
 }))

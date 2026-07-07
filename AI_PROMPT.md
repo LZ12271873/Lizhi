@@ -425,7 +425,7 @@ export function generateRealtimeData() {
 
 **文件：`src/stores/dashboard.ts`**
 
-```typescript
+```typescript![alt text](image.png)
 // state:
 //   - config: DashboardConfig（标题、刷新间隔、当前时间）
 //   - fullscreen: boolean

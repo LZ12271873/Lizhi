@@ -21,6 +21,14 @@ const props = withDefaults(
   },
 )
 
+// 品类 → 颜色映射
+const categoryColorMap: Record<string, string> = {
+  '线上': '#58b4ff',
+  '线下': '#1dd8e8',
+  '渠道': '#e0b860',
+  '海外': '#5eea8e',
+}
+
 const total = computed(() => props.data.reduce((sum, d) => sum + d.amount, 0))
 
 const chartOption = computed<EChartsOption>(() => ({
@@ -40,7 +48,7 @@ const chartOption = computed<EChartsOption>(() => ({
     orient: 'vertical',
     right: '5%',
     top: 'center',
-    textStyle: { color: '#8fa0b8', fontSize: 13  , fontFamily: 'Alibaba PuHuiTi 2.0' },
+    textStyle: { color: '#bcc8d8', fontSize: 13, fontFamily: 'Alibaba PuHuiTi 2.0' },
   },
   series: [
     {
@@ -63,6 +71,7 @@ const chartOption = computed<EChartsOption>(() => ({
       data: props.data.map((d) => ({
         name: d.category,
         value: d.amount,
+        itemStyle: { color: categoryColorMap[d.category] },
       })),
     },
   ],
@@ -80,6 +89,6 @@ const chartOption = computed<EChartsOption>(() => ({
       },
     },
   ],
-  color: ['#58b4ff', '#00c6d7', '#5eead4', '#7dd3fc', '#d4a853', '#e57373'],
+  color: ['#58b4ff', '#1dd8e8', '#e0b860', '#5eea8e', '#6ef0dc', '#e57373'],
 }))
 </script>

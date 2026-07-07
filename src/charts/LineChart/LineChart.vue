@@ -21,7 +21,19 @@ const props = withDefaults(
   },
 )
 
+// 提取所有唯一月份（保持顺序）作为 X 轴
+const months = computed(() => [...new Set(props.data.map((d) => d.date))])
+
+// 提取所有品类
 const categories = computed(() => [...new Set(props.data.map((d) => d.category))])
+
+// 为每个品类构建与 X 轴对齐的完整数据数组（缺失月份填 null）
+function buildSeriesData(cat: string): (number | null)[] {
+  return months.value.map((m) => {
+    const found = props.data.find((d) => d.date === m && d.category === cat)
+    return found ? found.amount : null
+  })
+}
 
 const chartOption = computed<EChartsOption>(() => ({
     animationDuration: 800,
@@ -32,25 +44,27 @@ const chartOption = computed<EChartsOption>(() => ({
     trigger: 'axis',
     backgroundColor: 'rgba(18,42,82,0.95)',
     borderColor: '#58b4ff',
-    textStyle: { color: '#f2f5fb', fontSize: 13  , fontFamily: 'Alibaba PuHuiTi 2.0' },
+    textStyle: { color: '#f2f5fb', fontSize: 13, fontFamily: 'Alibaba PuHuiTi 2.0' },
   },
   legend: {
     data: categories.value,
     bottom: 0,
-    textStyle: { color: '#8fa0b8', fontSize: 13  , fontFamily: 'Alibaba PuHuiTi 2.0' },
+    textStyle: { color: '#bcc8d8', fontSize: 13, fontFamily: 'Alibaba PuHuiTi 2.0' },
   },
-  grid: { left: '3%', right: '8%', top: '8%', bottom: '12%', containLabel: true },
+  grid: { left: '3%', right: '5%', top: '8%', bottom: '14%', containLabel: true },
   xAxis: {
     type: 'category',
-    data: [...new Set(props.data.map((d) => d.date.slice(5)))],
+    data: months.value.map((d) => d.slice(5)),
     axisLine: { lineStyle: { color: '#556680' } },
-    axisLabel: { fontFamily: 'Alibaba PuHuiTi 2.0', color: '#8fa0b8', fontSize: 13 },
+    axisLabel: { color: '#bcc8d8', fontSize: 13 },
   },
   yAxis: {
     type: 'value',
-    splitLine: { lineStyle: { color: 'rgba(85,102,128,0.2)' } },
+    name: '销售额',
+    nameTextStyle: { color: '#bcc8d8', fontSize: 13, fontFamily: 'Alibaba PuHuiTi 2.0' },
+    splitLine: { lineStyle: { color: 'rgba(88,180,255,0.15)' } },
     axisLabel: {
-      color: '#8fa0b8',
+      color: '#bcc8d8',
       fontSize: 13,
       formatter: (v: number) => formatNumber(v),
     },
@@ -59,12 +73,13 @@ const chartOption = computed<EChartsOption>(() => ({
     name: cat,
     type: 'line',
     smooth: true,
-    data: props.data.filter((d) => d.category === cat).map((d) => d.amount),
-    lineStyle: { width: 2 },
-    areaStyle: { opacity: 0.08 },
+    connectNulls: true,
+    data: buildSeriesData(cat),
+    lineStyle: { width: 2.5 },
+    areaStyle: { opacity: 0.12 },
     symbol: 'circle',
-    symbolSize: 6,
+    symbolSize: 7,
   })),
-  color: ['#58b4ff', '#5eead4', '#d4a853', '#00c6d7'],
+  color: ['#58b4ff', '#6ef0dc', '#e0b860', '#1dd8e8'],
 }))
 </script>
