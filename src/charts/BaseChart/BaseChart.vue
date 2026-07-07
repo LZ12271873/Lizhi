@@ -1,9 +1,16 @@
 <template>
-  <div class="base-chart" :style="{ width, height }" ref="chartEl">
-    <Loading :visible="loading ?? false" text="图表加载中..." />
-    <div v-if="error && !loading" class="base-chart__error">
-      <span>⚠️</span>
-      <p>{{ error }}</p>
+  <div class="base-chart" :style="{ width, height }">
+    <!-- ECharts 独占容器 — Vue 不管理其内部 DOM -->
+    <div ref="canvasRef" class="base-chart__canvas"></div>
+
+    <!-- 覆盖层：加载中 / 错误 — 绝对定位，不干扰 ECharts -->
+    <div v-show="loading" class="base-chart__overlay">
+      <Loading :visible="true" text="图表加载中..." />
+    </div>
+
+    <div v-show="error && !loading" class="base-chart__overlay base-chart__overlay--error">
+      <span class="base-chart__error-icon">⚠️</span>
+      <p class="base-chart__error-text">{{ error }}</p>
     </div>
   </div>
 </template>
@@ -35,56 +42,50 @@ const props = withDefaults(
   },
 )
 
-const chartEl = ref<HTMLDivElement | null>(null)
+const canvasRef = ref<HTMLDivElement | null>(null)
 let instance: echarts.ECharts | null = null
-let initFailed = false
 
-function tryInitChart(): boolean {
-  if (!chartEl.value) return false
+function tryInit(): boolean {
+  if (!canvasRef.value) return false
 
-  // 检查容器尺寸，ECharts 需要非零容器
-  const rect = chartEl.value.getBoundingClientRect()
+  const rect = canvasRef.value.getBoundingClientRect()
   if (rect.width === 0 || rect.height === 0) {
-    log.warn('容器尺寸为 0，延迟初始化')
+    log.warn('ECharts 容器尺寸为 0，推迟初始化')
     return false
   }
 
   try {
-    if (instance) instance.dispose()
-    instance = echarts.init(chartEl.value, props.theme)
+    if (instance) {
+      instance.dispose()
+      instance = null
+    }
+    instance = echarts.init(canvasRef.value, props.theme)
     instance.setOption(props.option)
-    initFailed = false
-    log.debug('图表初始化完成', { width: rect.width, height: rect.height })
+    log.debug('ECharts 初始化完成', { width: Math.round(rect.width), height: Math.round(rect.height) })
     return true
   } catch (err) {
-    log.error('图表初始化失败', { error: String(err) })
-    initFailed = true
+    log.error('ECharts 初始化异常', { error: String(err) })
     return false
   }
 }
 
 function scheduleInit(): void {
-  // 使用 requestAnimationFrame 确保 DOM 布局完成
   requestAnimationFrame(() => {
-    if (!tryInitChart()) {
-      // 再延迟一次尝试（浏览器可能还在计算布局）
+    if (!tryInit()) {
+      // 布局可能未完成，再等一帧
       requestAnimationFrame(() => {
-        tryInitChart()
+        tryInit()
       })
     }
   })
 }
 
 function handleResize(): void {
-  if (instance) {
-    instance.resize()
-  }
+  instance?.resize()
 }
 
 onMounted(() => {
-  nextTick(() => {
-    scheduleInit()
-  })
+  nextTick(() => scheduleInit())
   window.addEventListener('resize', handleResize)
 })
 
@@ -101,8 +102,8 @@ watch(
   (newOpt) => {
     if (instance) {
       instance.setOption(newOpt, true)
-    } else if (initFailed) {
-      // 如果之前初始化失败（容器尺寸为0），现在重试
+    } else {
+      // instance 为空说明之前 init 失败，重试
       scheduleInit()
     }
   },
@@ -113,19 +114,40 @@ watch(
 <style scoped>
 .base-chart {
   position: relative;
+  overflow: hidden;
 }
 
-.base-chart__error {
+/* ECharts 独占层 — Vue 永远不会操作其内部 */
+.base-chart__canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* 覆盖层 — 绝对定位浮在 canvas 上方 */
+.base-chart__overlay {
   position: absolute;
   inset: 0;
+  z-index: 10;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: var(--color-danger);
-  font-size: var(--font-sm);
+}
+
+.base-chart__overlay--error {
+  flex-direction: column;
   background: var(--bg-card);
   border-radius: var(--radius-md);
+  color: var(--color-danger);
+  font-size: var(--font-sm);
   gap: var(--gap-sm);
+}
+
+.base-chart__error-icon {
+  font-size: 28px;
+}
+
+.base-chart__error-text {
+  color: var(--text-muted);
+  font-size: var(--font-xs);
 }
 </style>
