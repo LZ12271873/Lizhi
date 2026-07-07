@@ -85,7 +85,7 @@ withDefaults(
 }
 
 .border-box__title {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--color-ice);
   white-space: nowrap;

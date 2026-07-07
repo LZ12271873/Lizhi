@@ -1,5 +1,16 @@
 <template>
   <div class="dashboard" ref="dashboardEl">
+    <!-- 动态流光层 -->
+    <div class="light-streaks">
+      <span class="light-streaks__beam light-streaks__beam--1"></span>
+      <span class="light-streaks__beam light-streaks__beam--2"></span>
+      <span class="light-streaks__beam light-streaks__beam--3"></span>
+      <span class="light-streaks__orb light-streaks__orb--1"></span>
+      <span class="light-streaks__orb light-streaks__orb--2"></span>
+      <span class="light-streaks__orb light-streaks__orb--3"></span>
+      <span class="light-streaks__orb light-streaks__orb--4"></span>
+    </div>
+
     <ErrorBoundary>
       <HeaderSection />
     </ErrorBoundary>
@@ -180,8 +191,127 @@ onMounted(async () => {
   50% { transform: translateY(-6px); opacity: 0.6; }
 }
 
+/* ===== 动态流光层 ===== */
+.light-streaks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* 流光光束 — 对角倾斜，缓慢扫过 */
+.light-streaks__beam {
+  position: absolute;
+  top: -20%;
+  width: 1px;
+  height: 140%;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(88, 180, 255, 0.15) 30%,
+    rgba(29, 216, 232, 0.3) 50%,
+    rgba(88, 180, 255, 0.15) 70%,
+    transparent
+  );
+  filter: blur(3px);
+}
+
+.light-streaks__beam--1 {
+  left: 25%;
+  transform: rotate(15deg);
+  animation: beam-sweep-1 18s ease-in-out infinite;
+}
+
+.light-streaks__beam--2 {
+  left: 55%;
+  transform: rotate(12deg);
+  animation: beam-sweep-2 22s ease-in-out infinite;
+  opacity: 0.7;
+}
+
+.light-streaks__beam--3 {
+  left: 80%;
+  transform: rotate(18deg);
+  animation: beam-sweep-3 20s ease-in-out infinite;
+  opacity: 0.5;
+}
+
+@keyframes beam-sweep-1 {
+  0%, 100% { left: 15%; opacity: 0.3; }
+  50% { left: 85%; opacity: 0.8; }
+}
+
+@keyframes beam-sweep-2 {
+  0%, 100% { left: 75%; opacity: 0.2; }
+  50% { left: 5%; opacity: 0.7; }
+}
+
+@keyframes beam-sweep-3 {
+  0%, 100% { left: 90%; opacity: 0.4; }
+  50% { left: 20%; opacity: 0.1; }
+}
+
+/* 流光粒子 — 缓慢漂浮 */
+.light-streaks__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(8px);
+}
+
+.light-streaks__orb--1 {
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, rgba(88, 180, 255, 0.12), transparent 70%);
+  animation: orb-float-1 25s ease-in-out infinite;
+}
+
+.light-streaks__orb--2 {
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(29, 216, 232, 0.1), transparent 70%);
+  animation: orb-float-2 30s ease-in-out infinite;
+}
+
+.light-streaks__orb--3 {
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle, rgba(224, 184, 96, 0.08), transparent 70%);
+  animation: orb-float-3 20s ease-in-out infinite;
+}
+
+.light-streaks__orb--4 {
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, rgba(110, 240, 220, 0.08), transparent 70%);
+  animation: orb-float-4 28s ease-in-out infinite;
+}
+
+@keyframes orb-float-1 {
+  0%, 100% { top: 15%; left: 10%; opacity: 0.4; }
+  25% { top: 60%; left: 30%; opacity: 0.8; }
+  50% { top: 40%; left: 70%; opacity: 0.3; }
+  75% { top: 80%; left: 50%; opacity: 0.6; }
+}
+
+@keyframes orb-float-2 {
+  0%, 100% { top: 70%; left: 80%; opacity: 0.3; }
+  33% { top: 20%; left: 50%; opacity: 0.7; }
+  66% { top: 50%; left: 15%; opacity: 0.2; }
+}
+
+@keyframes orb-float-3 {
+  0%, 100% { top: 50%; left: 40%; opacity: 0.2; }
+  50% { top: 10%; left: 70%; opacity: 0.6; }
+}
+
+@keyframes orb-float-4 {
+  0%, 100% { top: 30%; left: 60%; opacity: 0.5; }
+  50% { top: 75%; left: 20%; opacity: 0.15; }
+}
+
 /* 确保所有内容在背景装饰之上 */
-.dashboard > * {
+.dashboard > :not(.light-streaks) {
   position: relative;
   z-index: 1;
 }

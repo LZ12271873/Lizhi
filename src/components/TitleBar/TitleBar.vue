@@ -40,7 +40,7 @@ withDefaults(
 }
 
 .title-bar__title {
-  font-size: 34px;
+  font-size: 38px;
   font-weight: 700;
   color: var(--text-primary);
   letter-spacing: 8px;
@@ -49,7 +49,7 @@ withDefaults(
 }
 
 .title-bar__subtitle {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--text-secondary);
   letter-spacing: 6px;
   margin-top: 0;
@@ -98,7 +98,7 @@ withDefaults(
   position: absolute;
   right: var(--gap-xl);
   bottom: var(--gap-xs);
-  font-size: 15px;
+  font-size: 17px;
   color: var(--text-secondary);
   font-family: 'DIN', monospace;
   letter-spacing: 2px;

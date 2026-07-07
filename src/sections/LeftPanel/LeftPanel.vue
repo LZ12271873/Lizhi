@@ -11,20 +11,18 @@
           :loading="dataStore.loading"
           accent-color="#e0b860"
         />
-        <StatCard
-          label="总订单数"
+        <GaugeChart
           :value="dataStore.snapshot?.totalOrders ?? 0"
-          unit="单"
-          :trend="dataStore.snapshot?.ordersTrend"
-          icon="📦"
+          :max="10000"
+          name="订单完成"
           :loading="dataStore.loading"
-          accent-color="#58b4ff"
+          :error="dataStore.error"
         />
       </div>
     </BorderBox>
 
-    <BorderBox title="月度销售额">
-      <BarChart :data="dataStore.salesData" :loading="dataStore.loading" :error="dataStore.error" />
+    <BorderBox title="转化漏斗">
+      <FunnelChart :data="funnelData" :loading="dataStore.loading" :error="dataStore.error" />
     </BorderBox>
 
     <BorderBox title="品类占比">
@@ -34,13 +32,22 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { BorderBox } from '@/components/BorderBox'
 import { StatCard } from '@/components/StatCard'
-import { BarChart } from '@/charts/BarChart'
+import { GaugeChart } from '@/charts/GaugeChart'
+import { FunnelChart } from '@/charts/FunnelChart'
 import { PieChart } from '@/charts/PieChart'
 import { useDataStore } from '@/stores/data'
 
 const dataStore = useDataStore()
+
+const funnelData = computed(() => [
+  { name: '浏览', value: 12800 },
+  { name: '加购', value: 8200 },
+  { name: '下单', value: dataStore.snapshot?.totalOrders ?? 8500 },
+  { name: '支付', value: Math.round((dataStore.snapshot?.totalOrders ?? 8500) * 0.85) },
+])
 </script>
 
 <style scoped>

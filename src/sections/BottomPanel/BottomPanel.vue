@@ -106,7 +106,7 @@ onBeforeUnmount(() => {
 }
 
 .bottom-panel__label {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text-secondary);
   letter-spacing: 2px;
 }

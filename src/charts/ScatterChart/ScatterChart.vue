@@ -43,7 +43,7 @@ const chartOption = computed<EChartsOption>(() => ({
   tooltip: {
     backgroundColor: 'rgba(18,42,82,0.95)',
     borderColor: '#58b4ff',
-    textStyle: { color: '#f2f5fb', fontSize: 13  , fontFamily: 'Alibaba PuHuiTi 2.0' },
+    textStyle: { color: '#f2f5fb', fontSize: 14  , fontFamily: 'Alibaba PuHuiTi 2.0' },
     formatter: (p: { name: string; value: [number, number, number] }) => {
       const [x, y, size] = p.value
       return `<b>${p.name}</b><br/>销售额：${formatNumber(x)}<br/>增长率：${y.toFixed(1)}%<br/>排名：第${size}名`
@@ -52,22 +52,22 @@ const chartOption = computed<EChartsOption>(() => ({
   grid: { left: '8%', right: '5%', top: '5%', bottom: '8%', containLabel: true },
   xAxis: {
     name: '销售额',
-    nameTextStyle: { color: '#8fa0b8', fontSize: 13 , fontFamily: 'Alibaba PuHuiTi 2.0' },
+    nameTextStyle: { color: '#8fa0b8', fontSize: 14 , fontFamily: 'Alibaba PuHuiTi 2.0' },
     min: xRange.value.min,
     max: xRange.value.max,
     axisLine: { lineStyle: { color: '#556680' } },
     splitLine: { lineStyle: { color: 'rgba(85,102,128,0.2)' } },
     axisLabel: {
       color: '#8fa0b8',
-      fontSize: 13,
+      fontSize: 14,
       formatter: (v: number) => formatNumber(v),
     },
   },
   yAxis: {
     name: '增长率 (%)',
-    nameTextStyle: { color: '#8fa0b8', fontSize: 13 , fontFamily: 'Alibaba PuHuiTi 2.0' },
+    nameTextStyle: { color: '#8fa0b8', fontSize: 14 , fontFamily: 'Alibaba PuHuiTi 2.0' },
     splitLine: { lineStyle: { color: 'rgba(85,102,128,0.2)' } },
-    axisLabel: { fontFamily: 'Alibaba PuHuiTi 2.0', color: '#8fa0b8', fontSize: 13 },
+    axisLabel: { fontFamily: 'Alibaba PuHuiTi 2.0', color: '#8fa0b8', fontSize: 14 },
   },
   series: [
     {
@@ -94,7 +94,7 @@ const chartOption = computed<EChartsOption>(() => ({
         position: 'top',
         formatter: (p: { name: string }) => p.name,
         color: '#8fa0b8',
-        fontSize: 12,
+        fontSize: 13,
       },
     },
   ],

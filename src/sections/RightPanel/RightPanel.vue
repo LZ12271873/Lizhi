@@ -11,15 +11,15 @@
           :loading="dataStore.loading"
           accent-color="#6ef0dc"
         />
-        <StatCard
-          label="转化率"
-          :value="dataStore.snapshot?.conversionRate ?? 0"
-          unit="%"
-          :trend="dataStore.snapshot?.conversionTrend"
-          icon="📈"
-          :loading="dataStore.loading"
-          accent-color="#1dd8e8"
-        />
+        <div class="liquid-wrap">
+          <LiquidChart
+            :value="dataStore.snapshot?.conversionRate ?? 0"
+            name="转化率"
+            :loading="dataStore.loading"
+            :error="dataStore.error"
+          />
+          <span class="liquid-label">转化率</span>
+        </div>
       </div>
     </BorderBox>
 
@@ -43,6 +43,7 @@
 import { computed } from 'vue'
 import { BorderBox } from '@/components/BorderBox'
 import { StatCard } from '@/components/StatCard'
+import { LiquidChart } from '@/charts/LiquidChart'
 import { RadarChart } from '@/charts/RadarChart'
 import { LineChart } from '@/charts/LineChart'
 import { useDataStore } from '@/stores/data'
@@ -58,7 +59,6 @@ const radarIndicators = [
   { name: '复购率', max: 10 },
 ]
 
-// 用 mapData 前6项模拟多维度指标
 const radarValues = computed(() => {
   return dataStore.mapData.slice(0, 6).map((d) => (d.value / 10000) % 10)
 })
@@ -83,5 +83,21 @@ const radarValues = computed(() => {
 
 .stat-row > * {
   flex: 1;
+}
+
+.liquid-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.liquid-label {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  color: var(--text-secondary);
+  white-space: nowrap;
 }
 </style>

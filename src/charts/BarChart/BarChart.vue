@@ -30,7 +30,7 @@ const chartOption = computed<EChartsOption>(() => ({
     trigger: 'axis',
     backgroundColor: 'rgba(18,42,82,0.95)',
     borderColor: '#58b4ff',
-    textStyle: { color: '#f2f5fb', fontSize: 13  , fontFamily: 'Alibaba PuHuiTi 2.0' },
+    textStyle: { color: '#f2f5fb', fontSize: 14  , fontFamily: 'Alibaba PuHuiTi 2.0' },
     formatter: (params: unknown) => {
       const p = (params as { name: string; value: number }[])[0]
       return `${p.name}<br/>销售额：${formatNumber(p.value)}`
@@ -42,18 +42,18 @@ const chartOption = computed<EChartsOption>(() => ({
     data: props.data.map((d) => d.date.slice(5)),
     axisLine: { lineStyle: { color: '#556680' } },
     axisTick: { show: false },
-    axisLabel: { fontFamily: 'Alibaba PuHuiTi 2.0', color: '#8fa0b8', fontSize: 13 },
+    axisLabel: { fontFamily: 'Alibaba PuHuiTi 2.0', color: '#8fa0b8', fontSize: 14 },
   },
   yAxis: {
     type: 'value',
     name: '销售额',
-    nameTextStyle: { color: '#8fa0b8', fontSize: 13 , fontFamily: 'Alibaba PuHuiTi 2.0' },
+    nameTextStyle: { color: '#8fa0b8', fontSize: 14 , fontFamily: 'Alibaba PuHuiTi 2.0' },
     axisLine: { show: false },
     axisTick: { show: false },
     splitLine: { lineStyle: { color: 'rgba(85,102,128,0.2)' } },
     axisLabel: {
       color: '#8fa0b8',
-      fontSize: 13,
+      fontSize: 14,
       formatter: (v: number) => formatNumber(v),
     },
   },
@@ -89,7 +89,7 @@ const chartOption = computed<EChartsOption>(() => ({
         show: true,
         position: 'top',
         color: '#8fa0b8',
-        fontSize: 12,
+        fontSize: 13,
         formatter: (p: { value: number }) => formatNumber(p.value),
       },
     },

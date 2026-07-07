@@ -127,7 +127,7 @@ const trendClass = computed(() => ({
 }
 
 .stat-card__label {
-  font-size: 15px;
+  font-size: 17px;
   color: var(--text-secondary);
   letter-spacing: 1px;
 }
@@ -186,7 +186,7 @@ const trendClass = computed(() => ({
 }
 
 .stat-card__unit {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--text-secondary);
   margin-left: 2px;
 }
@@ -195,7 +195,7 @@ const trendClass = computed(() => ({
   display: flex;
   align-items: center;
   gap: 2px;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .stat-card__trend--up {
@@ -217,7 +217,7 @@ const trendClass = computed(() => ({
 }
 
 .stat-card__arrow {
-  font-size: 14px;
+  font-size: 15px;
   filter: drop-shadow(0 0 3px currentColor);
   animation: glow-pulse 2s ease-in-out infinite;
 }
@@ -245,7 +245,7 @@ const trendClass = computed(() => ({
 }
 
 .stat-card__icon {
-  font-size: 22px;
+  font-size: 26px;
   display: flex;
   align-items: center;
   opacity: 0.15;

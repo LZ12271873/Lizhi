@@ -30,7 +30,7 @@ const chartOption = computed<EChartsOption>(() => ({
   tooltip: {
     backgroundColor: 'rgba(18,42,82,0.95)',
     borderColor: '#58b4ff',
-    textStyle: { color: '#f2f5fb', fontSize: 13  , fontFamily: 'Alibaba PuHuiTi 2.0' },
+    textStyle: { color: '#f2f5fb', fontSize: 14  , fontFamily: 'Alibaba PuHuiTi 2.0' },
   },
   radar: {
     indicator: props.indicators,
@@ -38,7 +38,7 @@ const chartOption = computed<EChartsOption>(() => ({
     radius: '62%',
     axisName: {
       color: '#bcc8d8',
-      fontSize: 13,
+      fontSize: 14,
       borderRadius: 3,
       padding: [3, 6],
     },
